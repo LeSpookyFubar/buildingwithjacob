@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astra Central | BuildingWithJacob</title>
+  <meta name="description" content="Jacob’s embedded systems journal. Explore an ESP32 temperature probe, a Raspberry Pi heartbeat and a simulated sensor failure.">
+  <link rel="canonical" href="https://buildingwithjacob.dev/astra-central.html">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/astra.css">
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">BWJ</span>
+      <span>BUILDINGWITHJACOB</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="astra-navigation">MENU</button>
+    <nav class="site-nav" id="astra-navigation" aria-label="Primary navigation">
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="index.html#mission">Mission</a>
+    </nav>
+  </header>
+
+
+  <main class="shell lab">
+    <div class="bench">
+      <div>
+        <p class="kicker">INDEPENDENT ENGINEERING LAB / DEC 2026</p>
+        <h1>Astra <span>Central</span></h1>
+        <p class="lead">I wanted to check my lava lamp’s temperature from my phone. That led to a better question. If the sensor stops talking, how long will the last good reading look believable?</p>
+        <a class="text-link" href="#notes">Meet the devices ↓</a>
+      </div>
+      <section id="demo" aria-labelledby="demo-title">
+        <p class="kicker">SIMULATION / SAMPLE DATA ONLY</p>
+        <h2 id="demo-title">Did the probe answer?</h2>
+        <fieldset>
+          <legend>Choose a second check</legend>
+          <input id="steady" name="test" type="radio" checked><label for="steady">Steady</label>
+          <input id="lost" name="test" type="radio"><label for="lost">Unplugged</label>
+          <input id="fault" name="test" type="radio"><label for="fault">Sensor error</label>
+          <table>
+            <caption>Two example phone checks, 15 seconds apart</caption>
+            <thead><tr><th>Source</th><th>First</th><th>Second</th></tr></thead>
+            <tbody>
+              <tr><th>Pi heartbeat</th><td>42</td><td>45</td></tr>
+              <tr><th>Probe</th><td>70.2 °F</td><td><span class="ok">70.2 °F</span><span class="off">No data</span><span class="err">Fault</span></td></tr>
+            </tbody>
+          </table>
+          <p class="ok">Two fresh samples agree. A steady room can produce identical readings.</p>
+          <p class="off">No new sample arrived. Honey still answers, so the phone should show the heartbeat and leave the temperature blank.</p>
+          <p class="err">The probe reported a fault. The previous 70.2 °F reading no longer describes the current state.</p>
+        </fieldset>
+      </section>
+    </div>
+    <section id="notes">
+      <p class="kicker">01 / BUILD JOURNAL</p>
+      <h2>From the probe to my phone</h2>
+      <div class="timeline">
+        <article class="timeline-item" id="tempo">
+          <div class="timeline-date">BENCH TEST PASSED</div>
+          <div><h3>Tempo · ESP32</h3>
+            <p>A temperature probe feeds a local OLED display. The ESP32 also sends Fahrenheit readings over USB. The lamp’s heater stays independent.</p>
+            <p>While tidying the jumpers, I lost the display and found heat damage near its ground connection. I removed the damaged parts from service and the rebuild passed a bench check. I couldn’t confirm the original cause.</p>
+            <p><strong>What changed.</strong> I photograph the wiring before moving it and check the pin labels with power disconnected. Wire color alone can’t tell me where a lead ends.</p>
+          </div>
+        </article>
+        <article class="timeline-item" id="honey">
+          <div class="timeline-date">RUNNING / v0.1.1</div>
+          <div><h3>Honeygotchi · Raspberry Pi 4</h3>
+            <p>Honey tracks uptime, CPU temperature and a heartbeat counter. I use the counter to tell whether the software is still updating. The local diagnostic ran through nine checks and passed all nine on the recorded run.</p>
+            <p>The display’s CALM state reflects local device logic. A healthy Pi alone tells me very little about threats on a network.</p>
+            <a class="text-link" href="honeygotchi.html#buildlog">Read the original build log →</a>
+          </div>
+        </article>
+        <article class="timeline-item" id="command">
+          <div class="timeline-date">PHONE PAIRED</div>
+          <div><h3>SENTINEL COMMAND · iPhone Shortcuts</h3>
+            <p>I ran Honey’s status shortcut twice on my home network. The next version asks the Pi to read Tempo over USB so I can see both results without keeping a desktop running.</p>
+            <p><strong>43 local tests passed in v0.14.2.</strong> The Linux simulations cover split serial messages, missing devices, repeated temperatures, stale readings and rollback. One test feeds the reader a good sample followed by a fault in the same packet. The fault wins.</p>
+            <p><strong>Still to prove on hardware.</strong> Run the combined report twice, 15 seconds apart. Check the new time, advancing heartbeat and agreement with the OLED. Then disconnect the probe assembly and confirm that Honey stays visible without an old temperature.</p>
+            <a class="text-link" href="#demo">Try the simulated checks ↑</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="other">
+      <p class="kicker">02 / ON THE BENCH</p>
+      <h2>Two more devices</h2>
+      <div class="project-grid">
+        <article class="project-card" id="spookydooky">
+          <p class="kicker">RESTORATION</p><h3>Spookydooky</h3>
+          <p>My first portable build was a Pwnagotchi. A loose lead turned it into a repair project. Before I call it restored, I want to trace the connection and record a repeatable boot with the display working.</p>
+        </article>
+        <article class="project-card" id="raduer">
+          <p class="kicker">DISPLAY DIAGNOSTICS</p><h3>Raduer</h3>
+          <p>On my ESP32-2432S028 board, taps sometimes land off target and the display can clip at the edge. I saved a firmware baseline and added a five-point touch test to my diagnostics.</p>
+          <p>Next I’ll compare the center and corners after a cold boot. The firmware project builds on <a class="text-link" href="https://github.com/justcallmekoko/ESP32Marauder">JustCallMeKoko’s ESP32 Marauder</a>.</p>
+        </article>
+      </div>
+    </section>
+    <aside class="future">
+      <p class="kicker">03 / RESEARCH QUESTION</p>
+      <h2>ASTRA SENTINEL</h2>
+      <p>Could a future ground station distinguish a quiet sensor from a delayed or repeated message? I’m starting with small, controlled experiments. The next step is to replay synthetic telemetry and measure which stale samples slip through.</p>
+      <a class="text-link" href="replay-attack-lab.html">Follow a replay investigation →</a>
+      <a class="text-link" href="satellite-lab.html">Satellite Security Lab →</a>
+    </aside>
+  </main>
+  <footer class="site-footer shell"><a href="index.html">← BuildingWithJacob</a><a href="#demo">Back to the demo ↑</a></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -4,6 +4,8 @@ Personal engineering portfolio and public build journal.
 
 ## Current project pages
 
+- `astra-central.html` — embedded projects, sample telemetry and integration checks
+
 - `honeygotchi.html` — Raspberry Pi cybersecurity companion
 - `satellite-lab.html` — planned ground-to-space security research lab
 - `security-labs.html` — Linux, networking, cloud, troubleshooting, detection, and hardening labs

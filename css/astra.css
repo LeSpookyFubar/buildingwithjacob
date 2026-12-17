@@ -1,0 +1,35 @@
+.lab {--muted:#aec2cb;overflow-wrap:anywhere}
+.lab :is(article,section) {scroll-margin-top:90px}
+.bench {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(46px,7vw,104px) 0}
+.bench h1 {font-size:clamp(3rem,6.7vw,5.4rem)}
+.lab h2 {font-size:clamp(2rem,3.8vw,3.2rem);margin-bottom:24px}
+.lead,.future>p:not(.kicker) {font-size:clamp(1.05rem,1.6vw,1.24rem);color:var(--muted);max-width:72ch}
+.lab strong {color:var(--text)}
+.lab .text-link {display:inline-block;margin:12px 16px 0 0}
+.lab .project-card .kicker {color:var(--accent)}
+#demo {background:linear-gradient(135deg,#10272d,#09151e);border:1px solid #355760;border-radius:20px;padding:clamp(16px,2.6vw,34px);min-width:0}
+#demo h2 {font-size:clamp(1.5rem,2.5vw,2rem)}
+#demo fieldset {border:0;padding:0;margin:0;min-width:0}
+#demo legend,#demo caption {color:var(--muted);text-align:left;font-size:.88rem;padding:0 0 10px}
+#demo input {position:absolute;opacity:0;width:1px}
+#demo label {display:inline-block;border:1px solid #466275;border-radius:8px;padding:10px 12px;margin-bottom:6px;font-weight:600;font-size:.88rem;cursor:pointer}
+#demo input:focus-visible+label {outline:3px solid white;outline-offset:2px}
+#demo input:checked+label {background:var(--accent);color:var(--bg)}
+#demo table {width:100%;margin:18px 0;border-collapse:collapse;text-align:left;font-size:.92rem}
+#demo :is(td,th) {border-bottom:1px solid #35515a;padding:8px 3px}
+#demo td {font-family:monospace;color:var(--accent)}
+#demo fieldset p {min-height:5em;color:#d9e7ec;margin:0}
+#demo :is(.off,.err):is(span) {color:#ffc17c}
+#steady:not(:checked)~* .ok,#steady:not(:checked)~.ok,
+#lost:not(:checked)~* .off,#lost:not(:checked)~.off,
+#fault:not(:checked)~* .err,#fault:not(:checked)~.err {display:none}
+.other,.future {margin:64px 0}
+@media(max-width:900px){
+  .bench {grid-template-columns:100%;gap:30px}
+  .lab .project-grid {grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  #demo label {font-size:.8rem;padding:10px 6px}
+  #demo table {font-size:.83rem}
+  #demo fieldset p {min-height:8em}
+}

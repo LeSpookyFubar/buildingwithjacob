@@ -42,3 +42,32 @@ document.querySelectorAll('.site-nav a').forEach((link) => {
     }
   } catch (_) {}
 });
+
+// Keep the anchor still for touch, keyboard and pointer navigation.
+const brand = document.querySelector(".brand");
+if (brand) {
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  let frames;
+  const begin = () => {
+    if (motion.matches) brand.classList.add("is-spinning");
+  };
+  const spin = () => {
+    if (!motion.matches) return;
+    if (!frames) {
+      frames = new Image();
+      frames.src = "assets/byte-spin.webp";
+    }
+    if (frames.complete && frames.naturalWidth) begin();
+    else frames.addEventListener("load", begin, { once: true });
+  };
+  const stop = () => brand.classList.remove("is-spinning");
+  brand.addEventListener("animationend", stop);
+  brand.addEventListener("animationcancel", stop);
+  brand.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") spin();
+  });
+  brand.addEventListener("focus", () => {
+    if (brand.matches(":focus-visible")) spin();
+  });
+  if (brand.classList.contains("brand-intro")) spin();
+}

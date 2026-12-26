@@ -30,3 +30,67 @@ test('A manually paused view stays paused after tab visibility changes',()=>{con
 
 test('Reduced-motion preference changes preserve manual Pause',()=>{const f=pulseFixture();f.clickPause();f.reduce(true);f.reduce(false);assert.equal(f.pending.size,0);assert.equal(f.elements.pausePulse.attrs['aria-pressed'],'true');});
 test('Resizing a paused view preserves frozen signals',()=>{const f=pulseFixture();f.clickPause();const active=f.elements.activeCount.textContent;f.advance(9000);f.resize();assert.equal(f.elements.activeCount.textContent,active);assert.equal(f.pending.size,0);f.clickPause();f.frame(9100);assert.equal(f.elements.activeCount.textContent,active);});
+
+function headerFixture({home = true, reduced = false, ready = true} = {}) {
+  const listeners = new Map();
+  const classes = new Set(home ? ['brand-intro'] : []);
+  const brand = {
+    addEventListener: (event, handler) => listeners.set(event, handler),
+
+    matches: selector => selector === ':focus-visible',
+    classList: {
+      add: key => classes.add(key),
+      remove: key => classes.delete(key),
+      contains: key => classes.has(key)
+    }
+  };
+  const document = {
+    getElementById: () => null,
+    querySelector: s => s === '.brand' ? brand : null,
+    querySelectorAll: () => []
+  };
+  const window = {matchMedia: () => ({matches: !reduced})};
+  class Image {
+    complete = ready;
+    naturalWidth = ready ? 144 : 0;
+    addEventListener(name, fn) { listeners.set(name, fn); }
+  }
+  vm.runInNewContext(fs.readFileSync(path.join(root,'js/main.js'),'utf8'), {document, window, Image});
+  return {
+    active: () => classes.has('is-spinning'),
+    fire: (event, data) => listeners.get(event)(data)
+  };
+}
+
+test('JRZ turns on home entry and can replay on hover or keyboard focus', () => {
+  const f = headerFixture();
+  assert.ok(f.active());
+  f.fire('animationend');
+  assert.ok(!f.active());
+  f.fire('pointerenter', {pointerType:'mouse'});
+  assert.ok(f.active());
+  f.fire('animationcancel');
+  assert.ok(!f.active());
+  f.fire('focus');
+  assert.ok(f.active());
+});
+test('JRZ respects reduced motion throughout', () => {
+  const f = headerFixture({reduced:true});
+  assert.ok(!f.active());
+  f.fire('focus');
+  f.fire('pointerenter', {pointerType:'mouse'});
+  assert.ok(!f.active());
+});
+test('Project pages do not spin on entry or touch', () => {
+  const f = headerFixture({home:false});
+  assert.ok(!f.active());
+  f.fire('pointerenter', {pointerType:'touch'});
+  assert.ok(!f.active());
+});
+
+test('The still logo remains visible while the animation downloads', () => {
+  const f = headerFixture({ready:false});
+  assert.ok(!f.active());
+  f.fire('load');
+  assert.ok(f.active());
+});
